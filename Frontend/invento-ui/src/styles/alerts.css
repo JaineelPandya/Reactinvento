@@ -1,0 +1,41 @@
+.alerts-card {
+    background: white;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.alert-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.alert-item.low {
+    background: #fff7ed;
+    color: #92400e;
+}
+
+.alert-item.expired {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.alert-item.read {
+    opacity: 0.6;
+}
+
+.alert-item button {
+    background: transparent;
+    border: none;
+    color: #2563eb;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.alert-item button:hover {
+    text-decoration: underline;
+}

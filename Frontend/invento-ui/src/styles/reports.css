@@ -1,0 +1,24 @@
+.report-filter {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.report-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.report-actions button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.report-actions button:hover {
+    background: #1d4ed8;
+}

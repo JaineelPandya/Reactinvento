@@ -4,41 +4,44 @@ import {
   LinearScale,
   PointElement,
   LineElement,
-  Title,
   Tooltip,
-  Legend
+  Legend,
 } from "chart.js";
-
 import { Line } from "react-chartjs-2";
+import { useInventory } from "../context/InventoryContext";
 
-// ✅ REGISTER REQUIRED COMPONENTS
+// ✅ REGISTER REQUIRED PARTS
 ChartJS.register(
   CategoryScale,
   LinearScale,
   PointElement,
   LineElement,
-  Title,
   Tooltip,
   Legend
 );
 
 export default function StockTrend() {
+  const { items } = useInventory();
+
+  // 🔹 Fake timeline but real quantities
+  const labels = items.map((item) => item.name);
+
   const data = {
-    labels: ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon"],
+    labels,
     datasets: [
       {
-        label: "Units",
-        data: [0, 0, 0, 6500, 6200, 6200, 6200],
+        label: "Stock Quantity",
+        data: items.map((item) => item.qty),
         borderColor: "#2563eb",
-        backgroundColor: "rgba(37, 99, 235, 0.3)",
+        backgroundColor: "rgba(37, 99, 235, 0.2)",
         tension: 0.4,
       },
     ],
   };
 
   return (
-    <div className="bg-white p-4 rounded shadow">
-      <h3 className="font-semibold mb-3">Stock Trend (Last 7 Days)</h3>
+    <div className="card">
+      <h3>Stock Trend</h3>
       <Line data={data} />
     </div>
   );
