@@ -1,4 +1,3 @@
-import MainLayout from "../layouts/MainLayout";
 import { useAlerts } from "../context/AlertsContext";
 import "../styles/alerts.css";
 
@@ -8,10 +7,10 @@ export default function Alerts() {
   const { alerts, unreadCount, markAsRead } = useAlerts();
 
   return (
-    <MainLayout>
+    <>
       <h1>Alerts</h1>
 
-      <p style={{ marginBottom: "12px" }}>
+      <p className="mb-3">
         Unread Alerts: <strong>{unreadCount}</strong>
       </p>
 
@@ -22,9 +21,8 @@ export default function Alerts() {
           alerts.map((alert) => (
             <div
               key={alert.id}
-              className={`alert-item ${alert.type} ${
-                alert.read ? "read" : ""
-              }`}
+              className={`alert-item ${alert.type} ${alert.read ? "read" : ""
+                }`}
             >
               <span>{alert.message}</span>
 
@@ -37,6 +35,6 @@ export default function Alerts() {
           ))
         )}
       </div>
-    </MainLayout>
+    </>
   );
 }

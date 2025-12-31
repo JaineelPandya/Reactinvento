@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 /* ===== RESET ===== */
 * {
   margin: 0;
@@ -7,9 +9,21 @@
 }
 
 /* ===== GLOBAL ===== */
+:root {
+  --primary-color: #2563eb;
+  --secondary-color: #1e3a8a;
+  --bg-color: #f4f6f8;
+  --card-bg: #ffffff;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --danger-color: #ef4444;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+}
+
 body {
-  background-color: #f4f6f8;
-  color: #1f2937;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
 }
 
 /* ===== UTILS ===== */
@@ -18,7 +32,7 @@ body {
 }
 
 .card {
-  background: #ffffff;
+  background: var(--card-bg);
   border-radius: 8px;
   padding: 20px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -34,4 +48,22 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 16px;
+}
+
+.mt-4 {
+  margin-top: 24px;
+}
+
+.mb-3 {
+  margin-bottom: 12px;
+}
+
+.flex-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.text-center {
+  text-align: center;
 }

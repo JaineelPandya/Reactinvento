@@ -1,6 +1,6 @@
 .navbar {
     height: 56px;
-    background: linear-gradient(90deg, #1e3a8a, #2563eb);
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
     color: white;
     display: flex;
     align-items: center;
@@ -16,7 +16,8 @@
 .navbar-right {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 24px;
+    /* Increased gap */
 }
 
 .navbar-user {
@@ -37,6 +38,7 @@
 .logout-btn:hover {
     background: #1d4ed8;
 }
+
 .bell-wrapper {
     position: relative;
     margin-right: 12px;
@@ -46,7 +48,7 @@
     position: absolute;
     top: -6px;
     right: -6px;
-    background: #ef4444;
+    background: var(--danger-color);
     color: white;
     font-size: 11px;
     padding: 2px 6px;

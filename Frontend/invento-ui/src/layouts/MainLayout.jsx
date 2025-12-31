@@ -1,15 +1,37 @@
-import Navbar from "../components/Navbar";
+import { Outlet } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
-import "../styles/layout.css";
+import Navbar from "../components/Navbar";
 
-export default function MainLayout({ children }) {
+export default function MainLayout() {
   return (
-    <>
-      <Navbar />
-      <div className="app-layout">
+    <div style={{ display: "flex", minHeight: "100vh" }}>
+      {/* Sidebar */}
+      <aside
+        style={{
+          width: "240px",
+          background: "#0f172a",
+          color: "#fff",
+          flexShrink: 0,
+        }}
+      >
         <Sidebar />
-        <main className="app-content">{children}</main>
+      </aside>
+
+      {/* Page Content */}
+      <div
+        style={{
+          flex: 1,
+          background: "#f8fafc",
+          overflowY: "auto",
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        <Navbar />
+        <div style={{ padding: "24px", flex: 1 }}>
+          <Outlet />
+        </div>
       </div>
-    </>
+    </div>
   );
 }

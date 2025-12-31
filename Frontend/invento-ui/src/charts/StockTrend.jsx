@@ -6,9 +6,9 @@ import {
   LineElement,
   Tooltip,
   Legend,
+  Filler // Import Filler for area chart effect
 } from "chart.js";
 import { Line } from "react-chartjs-2";
-import { useInventory } from "../context/InventoryContext";
 
 // ✅ REGISTER REQUIRED PARTS
 ChartJS.register(
@@ -17,32 +17,46 @@ ChartJS.register(
   PointElement,
   LineElement,
   Tooltip,
-  Legend
+  Legend,
+  Filler
 );
 
-export default function StockTrend() {
-  const { items } = useInventory();
+export default function StockTrend({ data = [] }) {
+  // data is array of { day: 'Mon', total_quantity: 50, ... }
 
-  // 🔹 Fake timeline but real quantities
-  const labels = items.map((item) => item.name);
+  const labels = data.map((d) => d.day);
+  const quantities = data.map((d) => d.total_quantity);
 
-  const data = {
+  const chartData = {
     labels,
     datasets: [
       {
-        label: "Stock Quantity",
-        data: items.map((item) => item.qty),
+        label: "Total Stock Quantity",
+        data: quantities,
         borderColor: "#2563eb",
         backgroundColor: "rgba(37, 99, 235, 0.2)",
         tension: 0.4,
+        fill: true
       },
     ],
   };
 
+  const options = {
+    responsive: true,
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: {
+          stepSize: 1
+        }
+      }
+    }
+  };
+
   return (
     <div className="card">
-      <h3>Stock Trend</h3>
-      <Line data={data} />
+      <h3>Stock Trend (Last 7 Days)</h3>
+      <Line data={chartData} options={options} />
     </div>
   );
 }

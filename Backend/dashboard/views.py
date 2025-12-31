@@ -7,6 +7,11 @@ from datetime import timedelta
 
 from inventory.models import Inventory
 
+from rest_framework import viewsets, status
+from rest_framework.decorators import action
+from .models import Alert
+from .serializers import AlertSerializer
+
 class DashboardStatsAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -58,3 +63,20 @@ class DashboardStatsAPIView(APIView):
             "stock_trend": stock_trend,
             "category_distribution": category_distribution
         })
+
+
+class AlertViewSet(viewsets.ModelViewSet):
+    permission_classes = [IsAuthenticated]
+    queryset = Alert.objects.all()
+    serializer_class = AlertSerializer
+
+    def get_queryset(self):
+        # Optional: Filter by unread or just return latest
+        return Alert.objects.all().order_by('-created_at')
+
+    @action(detail=True, methods=['post'])
+    def read(self, request, pk=None):
+        alert = self.get_object()
+        alert.read = True
+        alert.save()
+        return Response({'status': 'marked as read'})

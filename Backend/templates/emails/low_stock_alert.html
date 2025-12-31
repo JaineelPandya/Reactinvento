@@ -1,0 +1,7 @@
+<h2>Low Stock Alert</h2>
+<p>The following items are below their reorder levels:</p>
+<ul>
+  {% for item in items %}
+  <li>{{ item.name }} ({{ item.sku }}) - {{ item.quantity }} remaining (Reorder at {{ item.reorder_level }})</li>
+  {% endfor %}
+</ul>

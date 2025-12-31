@@ -2,6 +2,7 @@
 Inventory API URL Configuration
 Provides CRUD endpoints for inventory management.
 """
+app_name = 'inventory'
 from rest_framework.routers import DefaultRouter
 from .views import InventoryViewSet
 

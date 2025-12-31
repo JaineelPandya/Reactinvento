@@ -7,5 +7,5 @@
 .app-content {
     flex: 1;
     padding: 24px;
-    background-color: #f4f6f8;
+    background-color: var(--bg-color);
 }

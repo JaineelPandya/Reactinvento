@@ -1,4 +1,5 @@
 import logging
+import traceback
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.filters import SearchFilter
 from rest_framework.permissions import IsAuthenticated
@@ -37,25 +38,20 @@ class InventoryViewSet(ModelViewSet):
         Returns 201 on success, 400 on validation error.
         """
         serializer = self.get_serializer(data=request.data)
-        
         try:
             serializer.is_valid(raise_exception=True)
             self.perform_create(serializer)
-            
             headers = self.get_success_headers(serializer.data)
             logger.info(f"Created inventory item: {serializer.data.get('sku')}")
-            
             return Response(
-                serializer.data, 
-                status=status.HTTP_201_CREATED, 
-                headers=headers
+                serializer.data,
+                status=status.HTTP_201_CREATED,
+                headers=headers,
             )
         except Exception as e:
-            # Log the error for debugging
-            logger.error(f"Error creating inventory item: {e}")
-            
-            # If it's a validation error, it's already been handled
-            # by raise_exception=True returning a 400
+            # Log full traceback for debugging
+            logger.error("Error creating inventory item: %s", traceback.format_exc())
+            # Re-raise to let DRF handle validation errors (400) or return 500 for unexpected errors
             raise
     
     def update(self, request, *args, **kwargs):

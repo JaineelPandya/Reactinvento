@@ -14,7 +14,7 @@ from django.views.generic import TemplateView
 @api_view(['GET'])
 @permission_classes([AllowAny])
 def api_root(request):
-    """API Root - Lists all available endpoints"""
+    
     return Response({
         'message': 'Invento - Inventory Management System API',
         'endpoints': {
@@ -63,4 +63,5 @@ if settings.DEBUG:
         re_path(r'^static/(?P<path>.*)$', serve, {'document_root': static_root}),
         re_path(r'^media/(?P<path>.*)$', serve, {'document_root': media_root}),
     ]
+
 

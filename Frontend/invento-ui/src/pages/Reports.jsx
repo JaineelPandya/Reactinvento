@@ -1,5 +1,4 @@
 import { useState } from "react";
-import MainLayout from "../layouts/MainLayout";
 import { useInventory } from "../context/InventoryContext";
 import * as XLSX from "xlsx";
 import "../styles/reports.css";
@@ -27,10 +26,10 @@ export default function Reports() {
         item.sku,
         item.name,
         item.category,
-        item.qty,
+        item.quantity, // Fixed from qty
         item.price,
         item.status,
-        item.expiry,
+        item.expiry_date, // Fixed from expiry
       ].join(",")
     );
 
@@ -47,7 +46,18 @@ export default function Reports() {
 
   // 🔹 EXCEL DOWNLOAD
   const downloadExcel = () => {
-    const worksheet = XLSX.utils.json_to_sheet(items);
+    // Map items to clean structure for Excel
+    const data = items.map(item => ({
+      SKU: item.sku,
+      Name: item.name,
+      Category: item.category,
+      Quantity: item.quantity,
+      Price: item.price,
+      Status: item.status,
+      Expiry: item.expiry_date
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(data);
     const workbook = XLSX.utils.book_new();
 
     XLSX.utils.book_append_sheet(workbook, worksheet, "Inventory");
@@ -56,7 +66,7 @@ export default function Reports() {
   };
 
   return (
-    <MainLayout>
+    <>
       <h1>Reports</h1>
 
       {/* 🔹 DATE FILTER UI */}
@@ -90,6 +100,6 @@ export default function Reports() {
           <h2>{expired}</h2>
         </div>
       </div>
-    </MainLayout>
+    </>
   );
 }
